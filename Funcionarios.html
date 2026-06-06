@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Equipa — PHYSIO X</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght=300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        /* ==========================================================================
+           1. ESTILOS GERAIS - FORMAL WHITE THEME
+           ========================================================================== */
+        :root {
+            --bg-color: #ffffff;
+            --card-bg: #f9f9f9;
+            --text-color-primary: #111111;
+            --text-color-secondary: #555555;
+            --border-color: #e5e5e5;
+            --shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.03);
+            --shadow-hover: 0 12px 24px rgba(0, 0, 0, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color-primary);
+            overflow-x: hidden;
+            padding-bottom: 80px;
+        }
+
+        /* ==========================================================================
+           2. BARRA FIXA FORMAL
+           ========================================================================== */
+        .Fixed_bar {
+            position: fixed;
+            top: 0;
+            left: 0;          
+            width: 100%;
+            height: 90px;      
+            display: flex;
+            align-items: center;     
+            justify-content: space-between; 
+            background-color: rgba(255, 255, 255, 0.98);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 10000;
+        }
+
+        .logo img {
+            height: 50px;
+            display: block;
+            margin-left: 50px;
+        }
+
+        .links-nav {
+            display: flex;         
+            list-style: none;      
+            margin: 0;
+            padding: 0;
+            padding-right: 50px;
+            align-items: center;   
+        }
+
+        .links-nav li {
+            margin: 0 18px;       
+        }
+
+        .links-nav a {
+            text-decoration: none;
+            color: var(--text-color-primary);
+            font-weight: 600;
+            display: inline-block;
+            transition: opacity 0.3s ease;
+            font-size: 0.9rem;
+            letter-spacing: 0.3px;
+        }
+
+        .links-nav a:hover, .links-nav li.active a {
+            opacity: 0.6;
+        }
+
+        /* ==========================================================================
+           3. FILTROS MINIMALISTAS
+           ========================================================================== */
+        .filter-container {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            padding-left: 10px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: none;
+            border: 1px solid var(--border-color);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            color: var(--text-color-secondary);
+            transition: all 0.2s ease;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background-color: #111111;
+            color: #ffffff;
+            border-color: #111111;
+        }
+
+        /* ==========================================================================
+           4. ESTRUTURA DA PÁGINA E CARTÕES
+           ========================================================================== */
+        .team-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 140px 30px 0;
+        }
+
+        .team-header {
+            text-align: left;
+            margin-bottom: 40px;
+            padding-left: 10px;
+        }
+
+        .team-header h1 {
+            font-size: 2.6rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 10px;
+        }
+
+        .team-header p {
+            color: var(--text-color-secondary);
+            font-size: 1.05rem;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .member-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .member-card:hover {
+            border-color: #b5b5b5;
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-2px);
+        }
+
+        .member-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .member-avatar {
+            width: 55px;
+            height: 55px;
+            background: #eef0f2;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .member-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(100%);
+        }
+
+        .member-details h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-color-primary);
+            margin-bottom: 2px;
+        }
+
+        .member-role {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--text-color-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .member-bio {
+            font-size: 0.9rem;
+            color: var(--text-color-secondary);
+            line-height: 1.5;
+            margin-bottom: 25px;
+            flex-grow: 1;
+        }
+
+        /* Botão Ajustado para Ocupar Largura Total de Forma Elegante */
+        .btn-schedule-full {
+            width: 100%;
+            padding: 12px;
+            background-color: #ffffff;
+            color: var(--text-color-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.2s ease;
+        }
+
+        .btn-schedule-full:hover {
+            background-color: #111111;
+            color: #ffffff;
+            border-color: #111111;
+        }
+
+        /* ==========================================================================
+           5. JANELA FLUTUANTE (MODAL)
+           ========================================================================== */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(4px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 20000;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            padding: 30px;
+            border-radius: 12px;
+            max-width: 400px;
+            width: 90%;
+            position: relative;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            transform: scale(0.95);
+            transition: transform 0.25s ease;
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.5rem;
+            background: none;
+            border: none;
+            color: var(--text-color-secondary);
+            cursor: pointer;
+        }
+
+        .modal-title {
+            font-size: 1.3rem;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        .modal-subtitle {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--text-color-secondary);
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            letter-spacing: 0.5px;
+        }
+
+        .modal-schedule-list {
+            border-top: 1px solid var(--border-color);
+            padding-top: 10px;
+        }
+
+        .modal-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #f5f5f5;
+            font-size: 0.9rem;
+        }
+
+        .modal-row:last-child {
+            border-bottom: none;
+        }
+
+        .modal-day {
+            font-weight: 500;
+            color: var(--text-color-secondary);
+        }
+
+        .modal-time {
+            font-weight: 600;
+            background: #f5f5f5;
+            border: 1px solid var(--border-color);
+            padding: 3px 10px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="Fixed_bar">
+    <div class="logo"><img src="logo.png" alt="Physio X"></div>
+    <ul class="links-nav">
+        <li><a href="index.html">Home</a></li>
+        <li class="active"><a href="#">Equipa</a></li>
+    </ul>
+</nav>
+
+<div id="schedule-modal" class="modal-overlay" onclick="closeModal()">
+    <div class="modal-content" onclick="event.stopPropagation()">
+        <button class="modal-close" onclick="closeModal()">&times;</button>
+        <h3 class="modal-title" id="modal-staff-name">Nome</h3>
+        <p class="modal-subtitle" id="modal-staff-role">Especialidade</p>
+        <div class="modal-schedule-list" id="modal-schedule-content"></div>
+    </div>
+</div>
+
+<main class="team-container">
+    <header class="team-header">
+        <h1>Profissionais</h1>
+        <p>Conheça a nossa equipa de especialistas dedicados à sua performance e recuperação.</p>
+    </header>
+
+    <div class="filter-container">
+        <button class="filter-btn active" onclick="filterCategory('all', this)">Todos</button>
+        <button class="filter-btn" onclick="filterCategory('fisioterapia', this)">Fisioterapia</button>
+        <button class="filter-btn" onclick="filterCategory('nutricao', this)">Nutrição</button>
+        <button class="filter-btn" onclick="filterCategory('pt', this)">Personal Training</button>
+        <button class="filter-btn" onclick="filterCategory('psicologia', this)">Psicologia</button>
+    </div>
+
+    <div class="team-grid">
+        
+        <article class="member-card" data-category="fisioterapia">
+            <div class="member-info">
+                <div class="member-avatar"><img src="avatar-placeholder.png" alt="Rodrigo Pais"></div>
+                <div class="member-details">
+                    <h3>Rodrigo Pais</h3>
+                    <span class="member-role">Fisioterapeuta</span>
+                </div>
+            </div>
+            <p class="member-bio">Especialista em reabilitação desportiva e prevenção de lesões de alta performance em atletas.</p>
+            <button class="btn-schedule-full" onclick="openSchedule('Rodrigo Pais', 'Fisioterapeuta', [{'dia': '2ª, 3ª, 5ª e 6ª feira', 'hora': '10:00 - 17:00'}])">Ver Horários</button>
+        </article>
+
+        <article class="member-card" data-category="fisioterapia">
+            <div class="member-info">
+                <div class="member-avatar"><img src="avatar-placeholder.png" alt="Vitor"></div>
+                <div class="member-details">
+                    <h3>Vitor</h3>
+                    <span class="member-role">Fisioterapeuta</span>
+                </div>
+            </div>
+            <p class="member-bio">Focado em terapia manual avançada, mobilidade articular e recuperação pós-cirúrgica.</p>
+            <button class="btn-schedule-full" onclick="openSchedule('Vitor', 'Fisioterapeuta', [{'dia': '2ª, 4ª, 5ª e 6ª feira', 'hora': '08:00 - 14:00'}])">Ver Horários</button>
+        </article>
+
+        <article class="member-card" data-category="fisioterapia">
+            <div class="member-info">
+                <div class="member-avatar"><img src="avatar-placeholder.png" alt="Bruna"></div>
+                <div class="member-details">
+                    <h3>Bruna</h3>
+                    <span class="member-role">Fisioterapeuta</span>
+                </div>
+            </div>
+            <p class="member-bio">Especializada em reeducação postural, tratamento de dores crónicas e recuperação funcional acelerada.</p>
+            <button class="btn-schedule-full" onclick="openSchedule('Bruna', 'Fisioterapeuta', [{'dia': 'Segunda a Sexta', 'hora': '14:00 - 22:00'}])">Ver Horários</button>
+        </article>
+
+        <article class="member-card" data-category="nutricao">
+            <div class="member-info">
+                <div class="member-avatar"><img src="avatar-placeholder.png" alt="Beatriz"></div>
+                <div class="member-details">
+                    <h3>Beatriz</h3>
+                    <span class="member-role">Nutricionista</span>
+                </div>
+            </div>
+            <p class="member-bio">Desenha planos alimentares estratégicos focados na otimização da composição corporal e performance.</p>
+            <button class="btn-schedule-full" onclick="openSchedule('Beatriz', 'Nutricionista', [{'dia': 'Segunda-feira', 'hora': '09:00 - 13:00'}])">Ver Horários</button>
+        </article>
+
+        <article class="member-card" data-category="nutricao">
+            <div class="member-info">
+                <div class="member-avatar"><img src="avatar-placeholder.png" alt="Andreia"></div>
+                <div class="member-details">
+                    <h3>Andreia</h3>
+                    <span class="member-role">Nutricionista</span>
+                </div>
+            </div>
+            <p class="member-bio">Especialista em nutrição clínica e reeducação alimentar para longevidade e bem-estar geral.</p>
+            <button class="btn-schedule-full" onclick="openSchedule('Andreia', 'Nutricionista', [{'dia': 'Quarta-feira', 'hora': '14:00 - 20:00'}])">Ver Horários</button>
+        </article>
+
+        <article class="member-card" data-category="pt">
+            <div class="member-info">
+                <div class="member-avatar"><img src="avatar-placeholder.png" alt="Joana"></div>
+                <div class="member-details">
+                    <h3>Joana</h3>
+                    <span class="member-role">Personal Trainer</span>
+                </div>
+            </div>
+            <p class="member-bio">Treino personalizado focado em hipertrofia, perda de peso e desenvolvimento de força estrutural.</p>
+            <button class="btn-schedule-full" onclick="openSchedule('Joana', 'Personal Trainer', [{'dia': 'Segunda a Sexta', 'hora': '07:00 - 13:00'}])">Ver Horários</button>
+        </article>
+
+        <article class="member-card" data-category="pt">
+            <div class="member-info">
+                <div class="member-avatar"><img src="avatar-placeholder.png" alt="Fabio"></div>
+                <div class="member-details">
+                    <h3>Fabio</h3>
+                    <span class="member-role">Personal Trainer</span>
+                </div>
+            </div>
+            <p class="member-bio">Especialista em treino funcional de alta intensidade, preparação desportiva e condicionamento físico.</p>
+            <button class="btn-schedule-full" onclick="openSchedule('Fabio', 'Personal Trainer', [{'dia': 'Sábado', 'hora': '11:00 - 18:00'}, {'dia': 'Domingo', 'hora': '09:00 - 16:00'}])">Ver Horários</button>
+        </article>
+
+        <article class="member-card" data-category="psicologia">
+            <div class="member-info">
+                <div class="member-avatar"><img src="avatar-placeholder.png" alt="Ana"></div>
+                <div class="member-details">
+                    <h3>Ana</h3>
+                    <span class="member-role">Psicóloga</span>
+                </div>
+            </div>
+            <p class="member-bio">Apoio psicoterapêutico direcionado para gestão do stress, foco mental e psicologia do desporto.</p>
+            <button class="btn-schedule-full" onclick="openSchedule('Ana', 'Psicóloga', [{'dia': 'Sábado', 'hora': '11:00 - 18:00'}])">Ver Horários</button>
+        </article>
+    </div>
+</main>
+
+<script>
+    const modal = document.getElementById('schedule-modal');
+    const modalName = document.getElementById('modal-staff-name');
+    const modalRole = document.getElementById('modal-staff-role');
+    const modalContent = document.getElementById('modal-schedule-content');
+
+    function openSchedule(name, role, shifts) {
+        modalName.innerText = name;
+        modalRole.innerText = role;
+        modalContent.innerHTML = '';
+        shifts.forEach(shift => {
+            const row = document.createElement('div');
+            row.className = 'modal-row';
+            row.innerHTML = `<span class="modal-day">${shift.dia}</span><span class="modal-time">${shift.hora}</span>`;
+            modalContent.appendChild(row);
+        });
+        modal.classList.add('active');
+    }
+
+    function closeModal() { modal.classList.remove('active'); }
+
+    function filterCategory(category, button) {
+        document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+        button.classList.add('active');
+
+        document.querySelectorAll('.member-card').forEach(card => {
+            if (category === 'all' || card.dataset.category === category) {
+                card.style.display = 'flex';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    }
+
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+</script>
+</body>
+</html>

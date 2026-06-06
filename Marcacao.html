@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PHYSIO X — Elite Recovery Clinic</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght=300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="fundo.css">
+    <style>
+
+        .Fixed_bar {
+            position: fixed;
+            top: 0;
+            left: 0;          
+            width: 100%;
+            height: 100px;      
+            display: flex;
+            align-items: center;     
+            justify-content: space-between; 
+            background-color: rgba(255, 255, 255, 0.05); 
+            backdrop-filter: blur(20px); 
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+            z-index: 10000; 
+        }
+
+        .logo img {
+            height: 80px; 
+            display: block;
+            margin-left: 40px;
+        }
+
+        .links-nav {
+            display: flex;         
+            list-style: none;      
+            margin: 0;
+            padding: 0;
+            padding-right: 40px;
+            align-items: center;   
+        }
+
+        .links-nav li {
+            position: relative; 
+            display: inline-block;
+            margin: 0 20px;       
+        }
+
+        .links-nav a {
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.7); 
+            font-weight: 600;
+            display: inline-block;
+            transition: transform 0.3s ease, color 0.3s ease;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+        }
+
+        .links-nav a:hover {
+            transform: scale(1.05); 
+            color: #00fff2; /* Brilha com o aqua/cyan do teu tema ao passar o rato */
+        }
+
+        /* Estrutura para Submenus / Dropdowns futuros se precisares */
+        .submenu {
+            display: none; 
+            position: absolute;
+            top: 100%; 
+            left: 0;
+            background-color: rgba(20, 20, 20, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            min-width: 220px;
+            box-shadow: 0px 8px 16px rgba(0,0,0,0.4);
+            padding: 10px 0;
+            border-radius: 12px;
+            list-style: none;
+            z-index: 1000;
+        }
+
+        .submenu li a {
+            color: rgba(255, 255, 255, 0.8);
+            padding: 12px 20px;
+            text-decoration: none;
+            display: block;
+            font-size: 14px;
+            transition: background 0.3s;
+            white-space: nowrap;
+        }
+
+        .submenu li a:hover {
+            background-color: rgba(255, 255, 255, 0.05); 
+            color: #00fff2;
+        }
+
+        .dropdown:hover .submenu {
+            display: block;
+        }
+
+        /* Margem de compensação no topo do Hero para a barra de 100px não tapar o conteúdo */
+        .hero {
+            padding-top: 140px !important;
+        }
+
+        .booking-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        #time-options {
+            max-height: 200px;
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: var(--cyan) transparent;
+        }
+
+        #time-options::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        #time-options::-webkit-scrollbar-thumb {
+            background: var(--cyan);
+            border-radius: 10px;
+        }
+
+        .option.disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+            pointer-events: none;
+            text-decoration: line-through;
+        }
+
+        #modality-group {
+            display: none;
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        #modality-group.show {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(12px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 30px;
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            transform: scale(0.85);
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: scale(1);
+        }
+
+        .success-icon {
+            width: 70px;
+            height: 70px;
+            background: #00fff2;
+            color: #000;
+            font-size: 32px;
+            line-height: 70px;
+            border-radius: 50%;
+            margin: 0 auto 25px;
+            box-shadow: 0 0 20px rgba(0, 255, 242, 0.4);
+        }
+
+        .modal-content h2 { color: #fff; margin-bottom: 15px; font-weight: 700; }
+        .modal-content p { color: rgba(255, 255, 255, 0.6); margin-bottom: 30px; line-height: 1.6; }
+
+        .modal-btn {
+            background: #fff;
+            color: #000;
+            border: none;
+            padding: 14px 35px;
+            border-radius: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            width: 100%;
+        }
+
+        .modal-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 255, 255, 0.15);
+        }
+    </style>
+</head>
+<body class="page-servicos"> <div class="bg">
+    <div class="gradient g1"></div>
+    <div class="gradient g2"></div>
+    <div class="gradient g3"></div>
+    <div class="grid"></div>
+</div>
+
+<div id="success-modal" class="modal-overlay">
+    <div class="modal-content">
+        <div class="success-icon">✓</div>
+        <h2>Reserva Enviada</h2>
+        <p>A tua sessão foi solicitada. Verifica o teu e-mail para a confirmação final da equipa PHYSIO X.</p>
+        <button onclick="closeSuccessModal()" class="modal-btn">Entendido</button>
+    </div>
+</div>
+
+<nav class="Fixed_bar">
+    <div class="logo"><img src="logo.png" alt="Physio X"></div>
+    <ul class="links-nav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html">Serviços</a></li>
+        <li><a href="Funcionarios.html">Equipa</a></li>
+    </ul>
+</nav>
+
+<section class="hero">
+    <div class="hero-left">
+        <div class="badge">⚡ Elite Recovery & Performance</div>
+        <h1>O futuro da<br>recuperação física.</h1>
+        <p>Uma experiência premium inspirada na Apple. Motion UI cinematográfico, glassmorphism e performance extrema.</p>
+        <div class="hero-buttons">
+            <button class="btn-primary" onclick="scrollToBooking()">Marcar Sessão</button>
+            <button class="btn-secondary">Explorar Serviços</button>
+        </div>
+        <div class="stats">
+            <div class="stat"><h3>+12K</h3><span>Clientes</span></div>
+            <div class="stat"><h3>98%</h3><span>Satisfação</span></div>
+            <div class="stat"><h3>24/7</h3><span>Online</span></div>
+        </div>
+    </div>
+
+    <div class="hero-right">
+        <div class="device">
+            <div class="device-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding: 0 10px;">
+                <div class="dots" style="display: flex; gap: 6px;">
+                    <span style="width: 8px; height: 8px; background: #ff5f56; border-radius: 50%;"></span>
+                    <span style="width: 8px; height: 8px; background: #ffbd2e; border-radius: 50%;"></span>
+                    <span style="width: 8px; height: 8px; background: #27c93f; border-radius: 50%;"></span>
+                </div>
+                <div class="live" style="font-size: 0.7rem; font-weight: 800; color: var(--cyan); letter-spacing: 1px;">PHYSIOX SERVICES</div>
+            </div>
+
+            <div class="services-scroll">
+                <div class="service-slide active" data-service="Fisioterapia" data-description="Recuperação muscular, mobilidade e performance física premium.">
+                    <div class="service-icon">🦴</div>
+                    <h3>Fisioterapia</h3>
+                    <p>Recuperação muscular e mobilidade profissional.</p>
+                    <div class="service-bottom"><span>45 min</span><strong>€40</strong></div>
+                    <button class="card-btn">Marcar Sessão</button>
+                </div>
+                <div class="service-slide" data-service="Nutrição" data-description="Planos alimentares personalizados para alta performance.">
+                    <div class="service-icon">🥗</div>
+                    <h3>Nutrição</h3>
+                    <p>Planos alimentares personalizados.</p>
+                    <div class="service-bottom"><span>60 min</span><strong>€50</strong></div>
+                    <button class="card-btn">Marcar Sessão</button>
+                </div>
+                <div class="service-slide" data-service="Personal Training" data-description="Treino personalizado focado em evolução física extrema.">
+                    <div class="service-icon">🏋️</div>
+                    <h3>Personal Training</h3>
+                    <p>Treino focado em performance física.</p>
+                    <div class="service-bottom"><span>60 min</span><strong>€45</strong></div>
+                    <button class="card-btn">Marcar Sessão</button>
+                </div>
+                <div class="service-slide" data-service="Psicologia" data-description="Sessões online e presenciais focadas em bem-estar mental.">
+                    <div class="service-icon">🧠</div>
+                    <h3>Psicologia</h3>
+                    <p>Sessões online e presenciais.</p>
+                    <div class="service-bottom"><span>50 min</span><strong>€55</strong></div>
+                    <button class="card-btn">Marcar Sessão</button>
+                </div>
+                <div class="service-slide" data-service="Massagens" data-description="Massagem recovery para atletas e recuperação muscular.">
+                    <div class="service-icon">💆</div>
+                    <h3>Massagens</h3>
+                    <p>Massagem recovery para atletas.</p>
+                    <div class="service-bottom"><span>40 min</span><strong>€35</strong></div>
+                    <button class="card-btn">Marcar Sessão</button>
+                </div>
+                <div class="service-slide" data-service="Crioterapia" data-description="Tecnologia premium para recuperação extrema e anti-inflamatória.">
+                    <div class="service-icon">❄️</div>
+                    <h3>Crioterapia</h3>
+                    <p>Recuperação extrema e anti-inflamatória.</p>
+                    <div class="service-bottom"><span>20 min</span><strong>€35</strong></div>
+                    <button class="card-btn">Marcar Sessão</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="booking" id="booking">
+    <div class="booking-left">
+        <span class="mini-title">Agendamento Inteligente</span>
+        <h2 id="booking-title">Marca a tua sessão de Fisioterapia.</h2>
+        <p id="booking-description">Recuperação muscular, mobilidade e performance física premium.</p>
+    </div>
+    <div class="booking-card">
+        <div class="booking-glow"></div>
+        <form id="main-form">
+            <div class="input-group">
+                <label>Nome</label>
+                <input type="text" id="user-name" placeholder="O teu nome" required>
+            </div>
+            <div class="input-group">
+                <label>Email</label>
+                <input type="email" id="user-email" placeholder="email@physiox.pt" required>
+            </div>
+            <div class="input-group">
+                <label>Telemóvel</label>
+                <input type="tel" id="user-phone" placeholder="+351 910 000 000" required>
+            </div>
+            <div class="input-group">
+              <label>Serviço</label>
+              <div class="custom-dropdown" id="dropdown-booking">
+                <div class="dropdown-trigger">
+                  <span id="selected-service-text">Fisioterapia</span>
+                  <span class="arrow">🦴</span> 
+                </div>
+                <div class="dropdown-content">
+                  <div class="option active" data-service="Fisioterapia" data-icon="🦴">Fisioterapia</div>
+                  <div class="option" data-service="Nutrição" data-icon="🥗">Nutrição</div>
+                  <div class="option" data-service="Personal Training" data-icon="🏋️">Personal Training</div>
+                  <div class="option" data-service="Psicologia" data-icon="🧠">Psicologia</div>
+                  <div class="option" data-service="Massagens" data-icon="💆">Massagens</div>
+                  <div class="option" data-service="Crioterapia" data-icon="❄️">Crioterapia</div>
+                </div>
+                <input type="hidden" id="selected-service-hidden" value="Fisioterapia">
+              </div>
+            </div>
+
+            <div class="input-group" id="modality-group">
+                <label>Modalidade</label>
+                <div class="custom-dropdown" id="dropdown-modality">
+                    <div class="dropdown-trigger">
+                        <span id="selected-modality-text">Presencial</span>
+                        <span class="arrow">🏢</span>
+                    </div>
+                    <div class="dropdown-content">
+                        <div class="option active" data-modality="Presencial" data-icon="🏢">Presencial (Na Clínica)</div>
+                        <div class="option" data-modality="Online" data-icon="💻">Online (Consulta Vídeo)</div>
+                    </div>
+                    <input type="hidden" id="selected-modality-hidden" value="Presencial">
+                </div>
+            </div>
+
+            <div class="booking-grid">
+                <div class="input-group">
+                    <label>Data</label>
+                    <input type="date" id="user-date" required>
+                </div>
+                <div class="input-group">
+                    <label>Hora</label>
+                    <div class="custom-dropdown" id="dropdown-time">
+                        <div class="dropdown-trigger">
+                          <span id="selected-time-text">Selecionar Hora</span>
+                          <span class="arrow">🕒</span>
+                        </div>
+                        <div class="dropdown-content" id="time-options"></div>
+                        <input type="hidden" id="selected-time-hidden" required>
+                    </div>
+                </div>
+            </div>
+            <button type="submit" class="booking-btn">Confirmar Sessão</button>
+        </form>
+    </div>
+</section>
+
+<script>
+const URL_DO_APPS_SCRIPT = "https://script.google.com/macros/s/AKfycbwOP8jwMrry2Z6AcbcsXTaPWWT51kLRkcWzdN-6JT0nrbOJEHQKUJdSb8e4f_PSldKc/exec";
+
+const dropdownTime = document.getElementById('dropdown-time');
+const dropdownModality = document.getElementById('dropdown-modality');
+const timeOptionsContainer = document.getElementById('time-options');
+const selectedTimeText = document.getElementById('selected-time-text');
+const selectedModalityText = document.getElementById('selected-modality-text');
+const hiddenTimeInput = document.getElementById('selected-time-hidden');
+const hiddenModalityInput = document.getElementById('selected-modality-hidden');
+const dateInput = document.getElementById('user-date');
+const hiddenServiceInput = document.getElementById('selected-service-hidden');
+const dropdownBooking = document.getElementById('dropdown-booking');
+const modalityGroup = document.getElementById('modality-group');
+const serviceCards = document.querySelectorAll('.service-slide');
+const cards = document.querySelectorAll('.service-slide');
+
+const regrasSemanaUI = {
+    "Fisioterapia": {
+        1: [{ inicio: 10, fim: 17, maxVagas: 1 }, { inicio: 8, fim: 14, maxVagas: 1 }, { inicio: 14, fim: 22, maxVagas: 1 }],
+        2: [{ inicio: 10, fim: 17, maxVagas: 1 }, { inicio: 8, fim: 14, maxVagas: 1 }, { inicio: 14, fim: 22, maxVagas: 1 }],
+        3: [{ inicio: 8, fim: 14, maxVagas: 1 }, { inicio: 14, fim: 22, maxVagas: 1 }],
+        4: [{ inicio: 10, fim: 17, maxVagas: 1 }, { inicio: 8, fim: 14, maxVagas: 1 }, { inicio: 14, fim: 22, maxVagas: 1 }],
+        5: [{ inicio: 10, fim: 17, maxVagas: 1 }, { inicio: 8, fim: 14, maxVagas: 1 }, { inicio: 14, fim: 22, maxVagas: 1 }]
+    },
+    "Nutrição": {
+        1: [{ inicio: 9, fim: 13, maxVagas: 1 }],
+        3: [{ inicio: 14, fim: 20, maxVagas: 1 }]
+    },
+    "Personal Training": {
+        1: [{ inicio: 7, fim: 13, maxVagas: 1 }],
+        2: [{ inicio: 7, fim: 13, maxVagas: 1 }],
+        3: [{ inicio: 7, fim: 13, maxVagas: 1 }],
+        4: [{ inicio: 7, fim: 13, maxVagas: 1 }],
+        5: [{ inicio: 7, fim: 13, maxVagas: 1 }],
+        6: [{ inicio: 11, fim: 18, maxVagas: 1 }],
+        0: [{ inicio: 9, fim: 16, maxVagas: 1 }]
+    },
+    "Psicologia": {
+        6: [{ inicio: 11, fim: 18, maxVagas: 1 }]
+    }
+};
+
+cards.forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const rotateX = ((y - centerY) / centerY) * -15;
+        const rotateY = ((x - centerX) / centerX) * 15;
+        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+    });
+    card.addEventListener('mouseleave', () => {
+        card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
+    });
+});
+
+async function generateTimeSlotsUI() {
+    timeOptionsContainer.innerHTML = '';
+    const dataSelecionada = new Date(dateInput.value + "T00:00:00");
+    const servicoSelecionado = hiddenServiceInput.value;
+    
+    if (isNaN(dataSelecionada.getTime())) {
+        timeOptionsContainer.innerHTML = '<div class="option disabled">Seleciona uma data primeiro</div>';
+        return;
+    }
+
+    const diaDaSemana = dataSelecionada.getDay();
+    selectedTimeText.innerText = "Selecionar Hora";
+    hiddenTimeInput.value = "";
+    timeOptionsContainer.innerHTML = '<div class="option disabled">A verificar vagas...</div>';
+
+    let ocupacaoPorHora = {};
+    try {
+        const response = await fetch(`${URL_DO_APPS_SCRIPT}?data=${dateInput.value}&servico=${servicoSelecionado}`);
+        if (response.ok) ocupacaoPorHora = await response.json();
+    } catch (error) {
+        console.error("Erro ao procurar vagas:", error);
+    }
+
+    timeOptionsContainer.innerHTML = '';
+    const regrasDoServico = regrasSemanaUI[servicoSelecionado];
+
+    if (regrasDoServico) {
+        const rulesForToday = regrasDoServico[diaDaSemana];
+        if (!rulesForToday || rulesForToday.length === 0) {
+            timeOptionsContainer.innerHTML = '<div class="option disabled">Serviço Indisponível neste dia</div>';
+            return;
+        }
+
+        let minH = 24, maxH = 0;
+        rulesForToday.forEach(r => {
+            if (r.inicio < minH) minH = r.inicio;
+            if (r.fim > maxH) maxH = r.fim;
+        });
+
+        for (let i = minH; i < maxH; i++) {
+            const rule = rulesForToday.find(r => i >= r.inicio && i < r.fim);
+            if (rule) {
+                const hourStr = `${i < 10 ? '0' + i : i}:00`;
+                const div = document.createElement('div');
+                div.className = 'option';
+                div.innerText = hourStr;
+
+                if ((ocupacaoPorHora[hourStr] || 0) >= rule.maxVagas) {
+                    div.classList.add('disabled');
+                } else {
+                    div.onclick = () => {
+                        selectedTimeText.innerText = hourStr;
+                        hiddenTimeInput.value = hourStr;
+                        dropdownTime.classList.remove('open');
+                    };
+                }
+                timeOptionsContainer.appendChild(div);
+            }
+        }
+    }
+}
+
+function updateBookingTexts(serviceName, description, icon) {
+    document.getElementById('booking-title').innerText = `Marca a tua sessão de ${serviceName}.`;
+    document.getElementById('booking-description').innerText = description;
+    document.getElementById('selected-service-text').innerText = serviceName;
+    dropdownBooking.querySelector('.arrow').innerText = icon;
+    hiddenServiceInput.value = serviceName;
+
+    if (serviceName === "Psicologia") {
+        modalityGroup.classList.add('show');
+    } else {
+        modalityGroup.classList.remove('show');
+    }
+    generateTimeSlotsUI();
+}
+
+[dropdownBooking, dropdownTime, dropdownModality].forEach(dd => {
+    if(!dd) return;
+    dd.querySelector('.dropdown-trigger').onclick = (e) => {
+        e.stopPropagation();
+        [dropdownBooking, dropdownTime, dropdownModality].forEach(other => {
+            if (other && other !== dd) other.classList.remove('open');
+        });
+        dd.classList.toggle('open');
+    };
+});
+
+document.addEventListener('click', () => {
+    dropdownBooking.classList.remove('open');
+    dropdownTime.classList.remove('open');
+    if(dropdownModality) dropdownModality.classList.remove('open');
+});
+
+document.querySelectorAll('.card-btn').forEach(btn => {
+    btn.onclick = () => {
+        const card = btn.closest('.service-slide');
+        updateBookingTexts(card.dataset.service, card.dataset.description, card.querySelector('.service-icon').innerText);
+        scrollToBooking();
+    };
+});
+
+document.querySelectorAll('#dropdown-booking .option').forEach(opt => {
+    opt.onclick = () => {
+        const service = opt.dataset.service;
+        const card = Array.from(serviceCards).find(c => c.dataset.service === service);
+        updateBookingTexts(service, card.dataset.description, opt.dataset.icon);
+        dropdownBooking.classList.remove('open');
+    };
+});
+
+document.querySelectorAll('#dropdown-modality .option').forEach(opt => {
+    opt.onclick = () => {
+        const modality = opt.dataset.modality;
+        selectedModalityText.innerText = opt.innerText;
+        dropdownModality.querySelector('.arrow').innerText = opt.dataset.icon;
+        hiddenModalityInput.value = modality;
+        dropdownModality.classList.remove('open');
+    };
+});
+
+dateInput.addEventListener('change', generateTimeSlotsUI);
+
+document.addEventListener('DOMContentLoaded', () => {
+    const hoje = new Date().toISOString().split('T')[0];
+    dateInput.min = hoje;
+    generateTimeSlotsUI();
+});
+
+function scrollToBooking() {
+    document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+}
+
+document.getElementById('main-form').addEventListener('submit', async (e) => {
+    e.preventDefault(); 
+    const botaoSubmit = e.target.querySelector('.booking-btn');
+    botaoSubmit.innerText = "A processar reserva...";
+    botaoSubmit.disabled = true;
+
+    const modalidadeFinal = (hiddenServiceInput.value === "Psicologia") ? hiddenModalityInput.value : "Não Aplicável";
+
+    const payload = {
+        nome: document.getElementById('user-name').value,
+        email: document.getElementById('user-email').value,
+        telefone: document.getElementById('user-phone').value,
+        servico: hiddenServiceInput.value,
+        modalidade: modalidadeFinal,
+        data: dateInput.value,
+        hora: hiddenTimeInput.value
+    };
+
+    try {
+        const response = await fetch(URL_DO_APPS_SCRIPT, { method: 'POST', body: JSON.stringify(payload) });
+        const resultado = await response.json();
+        if (resultado.sucesso) {
+            document.getElementById('success-modal').classList.add('active');
+            document.getElementById('main-form').reset();
+            selectedTimeText.innerText = "Selecionar Hora";
+            modalityGroup.classList.remove('show');
+        } else {
+            alert("Aviso: " + resultado.erro);
+        }
+    } catch (error) {
+        alert("Erro na ligação ao sistema. Tenta novamente.");
+    } finally {
+        botaoSubmit.innerText = "Confirmar Sessão";
+        botaoSubmit.disabled = false;
+    }
+});
+
+function closeSuccessModal() {
+    document.getElementById('success-modal').classList.remove('active');
+    generateTimeSlotsUI();
+}
+</script>
+</body>
+</html>

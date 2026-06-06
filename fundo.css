@@ -1,0 +1,424 @@
+:root {
+    --bg: #050816;
+    --glass: rgba(255, 255, 255, .06);
+    --line: rgba(255, 255, 255, .08);
+    --text: #ffffff;
+    --muted: #9ca3af;
+    --blue: #2563eb;
+    --purple: #7c3aed;
+    --cyan: #06b6d4;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: white;
+    overflow-x: hidden;
+}
+
+/* BACKGROUND */
+.bg {
+    position: fixed;
+    inset: 0;
+    z-index: -10;
+    overflow: hidden;
+}
+
+.gradient {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(140px);
+    opacity: .35;
+    animation: float 12s infinite ease-in-out;
+}
+
+.g1 { width: 600px; height: 600px; background: var(--purple); top: -200px; left: -200px; }
+.g2 { width: 500px; height: 500px; background: var(--blue); bottom: -100px; right: -100px; }
+.g3 { width: 400px; height: 400px; background: var(--cyan); top: 40%; left: 40%; }
+
+.grid {
+    position: absolute;
+    inset: 0;
+    background-image: 
+        linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+    background-size: 70px 70px;
+}
+
+/* NAVBAR */
+.navbar {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 60px;
+    background: rgba(5,8,22,.45);
+    backdrop-filter: blur(30px);
+    border-bottom: 1px solid rgba(255,255,255,.05);
+    z-index: 999;
+}
+
+.logo { font-size: 1.5rem; font-weight: 900; }
+.logo span { color: var(--cyan); }
+.menu { display: flex; gap: 32px; }
+.menu a { color: var(--muted); text-decoration: none; transition: .3s; }
+.menu a:hover { color: white; }
+
+.nav-btn {
+    border: none;
+    background: white;
+    color: black;
+    padding: 14px 22px;
+    border-radius: 18px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* HERO */
+.hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 80px;
+    padding: 140px 70px 80px;
+}
+
+.badge {
+    display: inline-flex;
+    padding: 12px 20px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.05);
+    border: 1px solid rgba(255,255,255,.08);
+    backdrop-filter: blur(20px);
+    margin-bottom: 30px;
+}
+
+.hero h1 {
+    font-size: clamp(3rem, 7vw, 6rem);
+    line-height: .92;
+    letter-spacing: -4px;
+    font-weight: 900;
+    margin-bottom: 24px;
+}
+
+.hero p {
+    color: var(--muted);
+    line-height: 1.9;
+    max-width: 620px;
+    margin-bottom: 40px;
+}
+
+.hero-buttons { display: flex; gap: 20px; margin-bottom: 50px; }
+
+.btn-primary {
+    border: none;
+    background: linear-gradient(135deg, #2563eb, #06b6d4);
+    color: white;
+    padding: 18px 34px;
+    border-radius: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .4s;
+    box-shadow: 0 20px 50px rgba(6,182,212,.2);
+}
+
+.btn-primary:hover { transform: translateY(-5px) scale(1.03); }
+
+.btn-secondary {
+    border: 1px solid rgba(255,255,255,.08);
+    background: rgba(255,255,255,.05);
+    backdrop-filter: blur(20px);
+    color: white;
+    padding: 18px 28px;
+    border-radius: 18px;
+    cursor: pointer;
+}
+
+/* STATS */
+.stats { display: flex; gap: 50px; }
+.stat h3 { font-size: 2rem; margin-bottom: 6px; }
+.stat span { color: var(--muted); }
+
+/* DEVICE & SERVICES */
+.hero-right { perspective: 1800px; }
+
+.device {
+    background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03));
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 40px;
+    padding: 28px;
+    height: 820px;
+    backdrop-filter: blur(30px);
+    overflow: hidden;
+    transition: transform .2s ease;
+}
+
+.services-scroll {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    height: 720px;
+    overflow-y: auto;
+    padding: 10px 10px 100px 10px;
+    scrollbar-width: none;
+}
+.services-scroll::-webkit-scrollbar { display: none; }
+
+.service-slide {
+    flex-shrink: 0;
+    width: 100%;
+    background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.03));
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 32px;
+    padding: 28px;
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(20px);
+    transition: .4s;
+    cursor: pointer;
+}
+
+.service-slide.active {
+    border: 1px solid rgba(6,182,212,.6) !important;
+    background: rgba(6,182,212, 0.1);
+    box-shadow: 0 0 50px rgba(6,182,212,.15);
+}
+
+/* AJUSTE DOS BOTÕES DENTRO DOS CARDS (DEVICE) */
+.service-slide button {
+    width: 100%;
+    border: none;
+    padding: 14px;
+    border-radius: 14px;
+    background: white;
+    color: black;
+    font-weight: 700;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+}
+
+.service-slide button:hover {
+    background: var(--cyan);
+    color: white;
+    transform: scale(1.02);
+}
+
+/* FORMATAR OS PREÇOS E TEMPOS DENTRO DO CARD */
+.service-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 15px;
+    font-size: 0.9rem;
+}
+
+.service-bottom span {
+    color: var(--muted);
+}
+
+.service-bottom strong {
+    color: white;
+    font-size: 1.1rem;
+}
+
+/* GARANTIR QUE O SCROLL DOS SERVIÇOS NÃO TENHA BARRAS FEIAS */
+.services-scroll {
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE/Edge */
+}
+
+.services-scroll::-webkit-scrollbar {
+    display: none; /* Chrome/Safari */
+}
+
+/* ESTILO DO MINI-TITLE NO FORMULÁRIO */
+.mini-title {
+    color: var(--cyan);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    display: block;
+    margin-bottom: 10px;
+}
+
+/* BOOKING SECTION */
+.booking {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    padding: 120px 70px;
+}
+
+.booking-card {
+    position: relative;
+    background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03));
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 40px;
+    padding: 40px;
+    backdrop-filter: blur(30px);
+}
+
+.input-group { margin-bottom: 24px; }
+.input-group label { display: block; margin-bottom: 10px; font-weight: 600; color: var(--muted); }
+
+/* INPUTS PADRÃO (NOME, EMAIL, DATA) */
+.input-group input {
+    width: 100%;
+    padding: 18px 24px;
+    border-radius: 18px;
+    border: 1px solid rgba(255,255,255,.08);
+    background: rgba(255,255,255,.04);
+    color: white;
+    outline: none;
+    font-family: inherit;
+    transition: 0.3s;
+}
+.input-group input:focus { border-color: var(--cyan); background: rgba(255,255,255,.08); }
+
+/* CUSTOM DROPDOWN (SERVIÇOS) */
+.custom-dropdown { position: relative; width: 100%; z-index: 50; }
+
+.dropdown-trigger {
+    width: 100%;
+    padding: 18px 24px;
+    border-radius: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.04);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.dropdown-trigger:hover { border-color: var(--cyan); background: rgba(255, 255, 255, 0.07); }
+
+.dropdown-content {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    width: 100%;
+    background: linear-gradient(180deg, rgba(15, 20, 40, 0.95) 0%, rgba(5, 8, 22, 0.98) 100%);
+    backdrop-filter: blur(40px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 20px;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(-10px);
+    pointer-events: none;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 15px 50px rgba(0,0,0,0.6);
+}
+
+/* Scroll personalizado para o dropdown de horas */
+#time-options {
+    max-height: 200px; /* Altura máxima antes de aparecer scroll */
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--cyan) transparent;
+}
+
+#time-options::-webkit-scrollbar {
+    width: 6px;
+}
+
+#time-options::-webkit-scrollbar-thumb {
+    background: var(--cyan);
+    border-radius: 10px;
+}
+
+.option.disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+    pointer-events: none;
+    text-decoration: line-through;
+}
+
+.custom-dropdown.open .dropdown-content { opacity: 1; transform: translateY(0); pointer-events: auto; }
+.custom-dropdown.open .dropdown-trigger .arrow { transform: rotate(180deg); }
+
+.dropdown-content .option {
+    padding: 18px 24px;
+    color: var(--muted);
+    cursor: pointer;
+    transition: 0.3s;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+}
+.dropdown-content .option:hover { color: white; background: rgba(6, 182, 212, 0.1); }
+.dropdown-content .option.active { color: var(--cyan); background: rgba(6, 182, 212, 0.15); }
+
+.booking-btn {
+    width: 100%;
+    border: none;
+    padding: 20px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #2563eb, #06b6d4);
+    color: white;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .4s;
+    margin-top: 10px;
+}
+.booking-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(6, 182, 212, 0.3); }
+
+/* ANIMATIONS & RESPONSIVE */
+@keyframes float {
+    0%, 100% { transform: translateY(0px) translateX(0px); }
+    50% { transform: translateY(-40px) translateX(20px); }
+}
+
+@media(max-width:1100px) { .hero, .booking { grid-template-columns: 1fr; gap: 40px; } }
+@media(max-width:768px) {
+    .navbar { padding: 18px 24px; }
+    .menu { display: none; }
+    .hero, .booking { padding: 100px 24px 40px; }
+}
+
+/* Notificação Toast Customizada */
+.toast-notification {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(0, 243, 255, 0.3);
+    color: white;
+    padding: 16px 24px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    z-index: 9999;
+    transform: translateY(100px);
+    opacity: 0;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.toast-notification.show {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.toast-icon {
+    color: #00f3ff;
+    font-size: 1.2rem;
+}
